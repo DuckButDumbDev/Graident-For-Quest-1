@@ -1,48 +1,47 @@
 # Gradient-For-Quest-1
 
-Gradient is a set of ADB commands designed to safely downgrade the Meta Quest 1 user interface to the oldest available layouts hidden inside the system cache. While it naturally pulls up the classic v30+ layout, it is theoretically possible to force the system shell even further back.
+
+
+Gradient is a lightweight homebrew and system-tweak toolkit for the Meta Quest 1, allowing you to unlock hidden features, boost performance, and customize the interface via safe ADB commands.
 
 ---
 
-## Quick Start Guide
+## Quick Start
+*   **Reqs:** Quest 1 (Dev Mode), ADB installed or Meta Quest Dev Hub, USB-C connection.
 
-Follow these steps to temporarily shift your Quest 1 interface into legacy mode.
+Run `adb devices` to find the serial number, then put it where it says "YOUR_SERIAL_NUMBER".
 
-### 1. Prerequisites
-* A Meta Quest 1 headset with Developer Mode enabled.
-* A computer with ADB (Android Debug Bridge) or Meta Quest Developer Hub installed.
-* A USB-C data cable connecting your headset to your PC.
+---
 
-### 2. Find Your Headset Serial Number
-Before running the command, check your active ADB connections to find your headset's serial tag:
-```bash
-adb devices
-```
-*Copy the alphanumeric code string next to your device.*
+## The Mod Toolkit: Fun Stuff
+Run these commands in your terminal (replace YOUR_SERIAL_NUMBER with your actual headset code):
 
-### 3. Apply the Gradient Downgrade
-Run the following combined command string in your terminal. Replace YOUR_SERIAL_NUMBER with your actual headset code:
-
+### 1. Legacy Menu Layout
 ```bash
 adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.vrshell.home.legacy null && adb -s YOUR_SERIAL_NUMBER shell pm clear com.oculus.vrshell
 ```
 
-### 4. Wake the Interface
-Put on your headset and press the physical Oculus Button on your right controller. The screen will flash black and reload into the vintage, flat legacy toolbar menu layout!
-
----
-
-## How to Undo (Return to Default)
-
-This modification is completely safe and non-permanent. If you want to safely restore your Quest 1 back to the standard modern layout, simply restart or power-cycle your headset or run this command:
-
+### 2. High-Res Graphics (2048x2048)
 ```bash
-adb -s YOUR_SERIAL_NUMBER shell pm clear com.oculus.vrshell
+adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.textureWidth 2048 && adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.textureHeight 2048
+```
+
+### 3. CPU/GPU Max Performance (Level 5)
+```bash
+adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.cpuLevel 5 && adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.gpuLevel 5
+```
+
+### 4. 1080p Recording (15Mbps)
+```bash
+adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.capture.width 1920 && adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.capture.height 1080 && adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.capture.bitrate 15000000
+```
+
+### 5. Disable Guardian Grid
+```bash
+adb -s YOUR_SERIAL_NUMBER shell setprop debug.oculus.guardian_pause 1
 ```
 
 ---
 
-## Project Goals
-* Force trigger the v30+ legacy flat navigation menu.
-* Discover valid argument parameters to force-render the pre-v12 light gray menu assets.
-* Map out UI element coordinates to build a 1:1 standalone Unity remake of early Oculus environments.
+## How to Undo
+These modifications are non-permanent. A simple headset restart will revert changes to default.
