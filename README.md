@@ -1,5 +1,5 @@
 # Gradient-For-Quest-1
-
+wwdawdawda.png
 Gradient is a set of ADB commands designed to safely downgrade the Meta Quest 1 user interface to the oldest available layouts hidden inside the system cache. While it naturally pulls up the classic v30+ layout, it is theoretically possible to force the system shell even further back.
 
 ---
