@@ -14,7 +14,7 @@ Run `adb devices` to find the serial number, then put it where it says "YOUR_SER
 ---
 
 ## The Mod Toolkit: Fun Stuff
-Run these commands in your terminal (replace YOUR_SERIAL_NUMBER with your actual headset code):
+
 
 ### 1. Legacy Menu Layout
 ```bash
